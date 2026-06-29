@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Edit "{{ course.title }}" {% endblock %} </title>
+</head>
+<body>
+    {% block content %}
+        <h1>Edit "{{course.title}}" </h1>
+        <div class="module">
+            <h2>Course modules</h2>
+            <form method="post">
+                {{formset}}
+                {{formset.management_form}}
+                {% csrf_token %}
+                <input type="submit" value="Save modules">
+            </form>
+        </div>
+    {% endblock %}
+</body>
+</html>
