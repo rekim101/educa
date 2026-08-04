@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> {%block title%}Sign up{%endblock%} </title>
+</head>
+<body>
+    {% block content %}
+        <<h1>Sign up</h1>
+        <div class="module">
+            <p>Enter your details to create an account</p>
+            <form method="post">
+                {{form.as_p}}
+                {% csrf_token%}
+                <p><input type="submit" value="Create my account"></p>
+            </form>
+        </div>
+    {% endblock %}
+</body>
+</html>
