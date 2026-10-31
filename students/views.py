@@ -17,7 +17,7 @@ class StudentRegistrationView(CreateView):
     def form_valid(self, form):
         result = super().form_valid(form)
         cd = form.cleaned_data
-        user = authenticate(username=cd['username'], password=cd['password'])
+        user = authenticate(username=cd['username'], password=cd['password1'])
         login(self.request, user)
         return result
     
@@ -25,6 +25,7 @@ class StudentRegistrationView(CreateView):
 class StudentEnrollCourseView(LoginRequiredMixin, FormView):
     course = None
     form_class = CourseEnrollForm
+    template_name = 'students/enroll_course.html'
 
     def form_valid(self, form):
         self.course = form.cleaned_data['course']
